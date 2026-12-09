@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to CVWriter.cv — Professional Resume Builder</title>
-  <meta name="description" content="Craft polished, ATS-friendly resumes in minutes. CVWriter.cv is launching soon." />
+  <title>CVWriter.cv — Modern Professional CV &amp; Resume Builder</title>
+  <meta name="description" content="Create ATS-friendly, modern resumes in minutes. CVWriter.cv is launching soon — join the early access waitlist." />
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -25,20 +25,50 @@
     };
   </script>
 
-  <!-- Custom subtle animations -->
+  <!-- Strict Mobile-First Base & Fluid Typography -->
   <style>
-    @keyframes floatSlow {
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Fluid Typography using clamp() for 320px to 1440px screens */
+    .fluid-h1 {
+      font-size: clamp(1.85rem, 6vw + 0.5rem, 3.5rem);
+      line-height: 1.12;
+      word-wrap: break-word;
+    }
+
+    .fluid-lead {
+      font-size: clamp(0.95rem, 1.4vw + 0.65rem, 1.15rem);
+      line-height: 1.65;
+    }
+
+    /* Subtle animated gradient accent */
+    @keyframes pulseGlow {
       0%, 100% {
-        transform: translateY(0px);
+        opacity: 0.45;
+        transform: scale(1);
       }
       50% {
-        transform: translateY(-10px);
+        opacity: 0.7;
+        transform: scale(1.06);
       }
     }
-    .animate-float {
-      animation: floatSlow 6s ease-in-out infinite;
+
+    .bg-glow {
+      animation: pulseGlow 8s ease-in-out infinite;
     }
-    @keyframes fadeInSlide {
+
+    @keyframes fadeSlideUp {
       from {
         opacity: 0;
         transform: translateY(6px);
@@ -48,288 +78,253 @@
         transform: translateY(0);
       }
     }
-    .animate-fade-in {
-      animation: fadeInSlide 0.35s ease-out forwards;
+
+    .animate-message {
+      animation: fadeSlideUp 0.25s ease-out forwards;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 min-h-screen flex flex-col overflow-x-hidden">
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
-  <!-- Subtle Background Decorative Gradients -->
-  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-    <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-indigo-100/70 blur-3xl"></div>
-    <div class="absolute top-1/3 -left-32 w-80 h-80 rounded-full bg-blue-100/60 blur-3xl"></div>
+  <!-- Decorative Ambient Background (Strictly contained to prevent overflow) -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="bg-glow absolute -top-24 left-1/2 -translate-x-1/2 w-[320px] sm:w-[640px] h-[320px] sm:h-[420px] rounded-full bg-indigo-600/25 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-[260px] sm:w-[460px] h-[260px] sm:h-[460px] rounded-full bg-blue-600/15 blur-3xl"></div>
   </div>
 
-  <!-- Header -->
-  <header class="w-full border-b border-slate-200/70 bg-white/80 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+  <!-- Compact Single-Row Header (320px-safe) -->
+  <header class="w-full max-w-full border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 flex-nowrap">
       <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center shadow-sm shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <a href="#" class="flex items-center gap-2 min-w-0 shrink-0 focus:outline-none">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-md shadow-indigo-500/25 shrink-0">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
         </div>
-        <span class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-          cvwriter<span class="text-indigo-600">.cv</span>
+        <span class="text-base sm:text-lg font-bold tracking-tight text-white whitespace-nowrap">
+          CVWriter<span class="text-indigo-400">.cv</span>
         </span>
       </a>
 
-      <!-- SSL Secured Status Badge -->
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs sm:text-sm font-medium shadow-xs">
-        <span class="relative flex h-2 w-2">
+      <!-- Compact Coming Soon Pill Badge -->
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-indigo-300 text-[11px] sm:text-xs font-medium whitespace-nowrap shrink-0">
+        <span class="relative flex h-2 w-2 shrink-0">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
         </span>
-        <span class="whitespace-nowrap">SSL Secured &bull; Launching Soon</span>
+        <span>Coming Soon</span>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-grow">
-    <!-- Hero Section -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+  <main class="flex-grow w-full max-w-full">
 
-        <!-- Hero Copy & Waitlist Form -->
-        <div class="lg:col-span-6 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold tracking-wide uppercase mb-6">
-            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-            </svg>
-            Next-Gen Career Toolkit
-          </div>
+    <!-- Hero & Waitlist Section -->
+    <section class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-12 sm:pt-20 sm:pb-16 text-center">
+      <div class="max-w-2xl mx-auto">
+        <!-- Small Eyebrow Tag -->
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium mb-5">
+          <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>SSL Secured &bull; Early Access</span>
+        </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-5">
-            Welcome to <span class="bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">CVWriter.cv</span>
-          </h1>
+        <!-- Fluid Heading -->
+        <h1 class="fluid-h1 font-extrabold tracking-tight text-white mb-4">
+          Build a Standout CV with
+          <span class="bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
+            CVWriter.cv
+          </span>
+        </h1>
 
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
-            Craft polished, ATS-friendly resumes in minutes. Our full platform is launching soon — join the early access list to be the first to build your standout CV.
+        <!-- Fluid Description -->
+        <p class="fluid-lead text-slate-400 max-w-xl mx-auto mb-8">
+          Craft polished, ATS-friendly resumes in minutes. Our modern CV builder is launching soon—leave your email to get notified first.
+        </p>
+
+        <!-- Waitlist / Notify Me Form (Stacks vertically < 640px, side-by-side >= 640px) -->
+        <div class="w-full max-w-md mx-auto">
+          <form id="notifyForm" class="flex flex-col sm:flex-row gap-3 w-full" novalidate>
+            <label for="emailInput" class="sr-only">Email address</label>
+            <input
+              id="emailInput"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              inputmode="email"
+              placeholder="Enter your email address"
+              class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-400 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all"
+            />
+            <button
+              id="submitBtn"
+              type="submit"
+              class="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-base whitespace-nowrap shadow-lg shadow-indigo-600/25 transition-all cursor-pointer shrink-0"
+            >
+              Notify Me
+            </button>
+          </form>
+
+          <!-- Inline Status Feedback (Success / Error) -->
+          <div id="formStatus" class="hidden mt-3 px-4 py-3 rounded-xl text-sm text-left animate-message" role="status" aria-live="polite"></div>
+
+          <p class="mt-3 text-xs text-slate-500">
+            No spam. One-time notification when we go live.
           </p>
-
-          <!-- Interactive Waitlist Form -->
-          <div class="max-w-md mx-auto lg:mx-0">
-            <form id="waitlist-form" class="flex flex-col sm:flex-row gap-3" novalidate>
-              <label for="email-input" class="sr-only">Email address</label>
-              <input
-                id="email-input"
-                type="email"
-                required
-                placeholder="Enter your email address"
-                autocomplete="email"
-                class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm sm:text-base shadow-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all"
-              />
-              <button
-                type="submit"
-                class="w-full sm:w-auto shrink-0 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-indigo-500/20 hover:shadow-lg hover:shadow-indigo-500/30 active:scale-[0.98] transition-all cursor-pointer"
-              >
-                Notify Me
-              </button>
-            </form>
-
-            <!-- Inline Validation Error Message -->
-            <p id="form-error" class="hidden mt-2.5 text-sm text-rose-600 text-left animate-fade-in" role="alert"></p>
-
-            <!-- Friendly Confirmation Message -->
-            <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-left animate-fade-in" role="status">
-              <div class="flex items-start gap-3">
-                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <p class="text-sm font-semibold text-emerald-900">You're on the list!</p>
-                  <p class="text-xs sm:text-sm text-emerald-700 mt-0.5">
-                    We've saved <span id="submitted-email" class="font-medium underline decoration-emerald-300"></span> and will notify you as soon as CVWriter.cv launches.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <p id="form-note" class="mt-3 text-xs text-slate-500">
-              No spam, ever. Just one email when we go live.
-            </p>
-          </div>
         </div>
 
-        <!-- Visual Mockup of a Modern Resume Card -->
-        <div class="lg:col-span-6 flex justify-center lg:justify-end">
-          <div class="relative w-full max-w-md animate-float">
-            <!-- Soft Glow Behind Card -->
-            <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-indigo-500/20 via-blue-400/15 to-emerald-400/15 blur-2xl -z-10"></div>
-
-            <!-- Main Resume Card -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-900/5 p-6 sm:p-7">
-              <!-- Resume Header -->
-              <div class="flex items-center justify-between gap-4 pb-5 border-b border-slate-100">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 text-white font-bold text-base flex items-center justify-center shadow-sm">
-                    AR
-                  </div>
-                  <div>
-                    <h2 class="text-base font-bold text-slate-900 leading-tight">Alex Rivera</h2>
-                    <p class="text-xs font-medium text-indigo-600 mt-0.5">Senior Product Designer</p>
-                    <p class="text-[11px] text-slate-400 mt-0.5">alex@cvwriter.cv &bull; San Francisco, CA</p>
-                  </div>
-                </div>
-                <!-- Mini PDF Badge -->
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">
-                  PDF
-                </span>
-              </div>
-
-              <!-- Experience Section -->
-              <div class="py-4 border-b border-slate-100 space-y-3.5">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Experience</div>
-
-                <div class="space-y-1">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-800">Lead UI/UX Designer &mdash; StripeFlow</span>
-                    <span class="text-[10px] text-slate-400 font-medium">2023 &ndash; Present</span>
-                  </div>
-                  <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full w-11/12 bg-slate-200/80 rounded-full"></div>
-                  </div>
-                  <div class="h-2 w-4/5 bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full w-3/4 bg-slate-200/70 rounded-full"></div>
-                  </div>
-                </div>
-
-                <div class="space-y-1">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-800">Product Designer &mdash; CloudScale</span>
-                    <span class="text-[10px] text-slate-400 font-medium">2020 &ndash; 2023</span>
-                  </div>
-                  <div class="h-2 w-5/6 bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full w-5/6 bg-slate-200/80 rounded-full"></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Skills Section -->
-              <div class="pt-4">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Core Skills</div>
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-medium">Design Systems</span>
-                  <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-[11px] font-medium">Figma</span>
-                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">Prototyping</span>
-                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">User Research</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Floating ATS Score Pill -->
-            <div class="absolute -bottom-4 -right-2 sm:-right-4 bg-white rounded-xl border border-slate-200 shadow-lg shadow-slate-900/10 px-3.5 py-2 flex items-center gap-2.5">
-              <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div>
-                <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 leading-none">ATS Match</p>
-                <p class="text-sm font-bold text-slate-900 leading-tight mt-0.5">98% Ready</p>
-              </div>
-            </div>
-          </div>
+        <!-- Secondary CTA: Visit Our Other Website -->
+        <div class="mt-8 pt-6 border-t border-slate-800/80 w-full max-w-md mx-auto">
+          <p class="text-xs font-medium uppercase tracking-wider text-slate-400 mb-3">
+            Explore More While You Wait
+          </p>
+          <a
+            href="https://techhavenus.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group w-full sm:w-auto inline-flex items-center justify-center gap-3 min-h-[48px] px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 hover:border-indigo-400/50 text-slate-100 transition-all shadow-md"
+          >
+            <span class="flex flex-col sm:flex-row sm:items-center sm:gap-2 text-left sm:text-center">
+              <span class="text-sm font-semibold text-white">Visit our other website</span>
+              <span class="text-xs text-indigo-400 font-medium">TechHavenUS &bull; techhavenus.com</span>
+            </span>
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-indigo-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
         </div>
-
       </div>
     </section>
 
-    <!-- Feature Highlights Section -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- 3 Key Feature Cards (1-column on mobile, 3-column grid on desktop) -->
+    <section class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
 
-        <!-- Feature 1: ATS-Friendly Layouts -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs hover:shadow-md hover:border-indigo-200/80 transition-all">
-          <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+        <!-- Feature 1: ATS-Friendly Templates -->
+        <article class="w-full rounded-2xl bg-slate-900/70 border border-slate-800/90 p-5 sm:p-6 hover:border-indigo-500/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-400/20 text-indigo-400 flex items-center justify-center mb-4">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">ATS-Friendly Layouts</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Clean, structured templates engineered to pass automated applicant tracking systems while impressing human recruiters.
+          <h2 class="text-base sm:text-lg font-bold text-white mb-2">ATS-Friendly Templates</h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Recruiter-approved layouts structured to pass automated screening software without losing visual polish.
           </p>
-        </div>
+        </article>
 
         <!-- Feature 2: Instant PDF Export -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs hover:shadow-md hover:border-indigo-200/80 transition-all">
-          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+        <article class="w-full rounded-2xl bg-slate-900/70 border border-slate-800/90 p-5 sm:p-6 hover:border-blue-500/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/20 text-blue-400 flex items-center justify-center mb-4">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
           </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Instant PDF Export</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Download crisp, print-ready PDFs with pixel-perfect typography and margins in a single click—ready for every application.
+          <h2 class="text-base sm:text-lg font-bold text-white mb-2">Instant PDF Export</h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Download crisp, print-ready PDFs with balanced typography and clean margins in a single tap.
           </p>
-        </div>
+        </article>
 
-        <!-- Feature 3: Effortless Editing -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs hover:shadow-md hover:border-indigo-200/80 transition-all">
-          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+        <!-- Feature 3: Smart Content Builder -->
+        <article class="w-full rounded-2xl bg-slate-900/70 border border-slate-800/90 p-5 sm:p-6 hover:border-emerald-500/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/20 text-emerald-400 flex items-center justify-center mb-4">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
             </svg>
           </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2">Effortless Editing</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Real-time live preview lets you tailor sections, reorder experience, and refine wording without fighting formatting.
+          <h2 class="text-base sm:text-lg font-bold text-white mb-2">Smart Content Builder</h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Guided sections and real-time previews help you highlight achievements clearly on mobile or desktop.
           </p>
-        </div>
+        </article>
 
       </div>
     </section>
+
   </main>
 
-  <!-- Minimal Footer -->
-  <footer class="border-t border-slate-200/80 bg-white/60">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500">
-      <p>&copy; 2026 cvwriter.cv &mdash; All rights reserved.</p>
-      <p class="text-xs text-slate-400">Built for modern job seekers.</p>
+  <!-- Minimalist Footer -->
+  <footer class="w-full max-w-full border-t border-slate-800/80 bg-slate-950/90">
+    <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 text-center">
+      <p class="text-xs sm:text-sm text-slate-500">
+        &copy; 2026 CVWriter.cv. All rights reserved.
+      </p>
     </div>
   </footer>
 
-  <!-- Client-side Waitlist Form Logic -->
+  <!-- Waitlist Form Submission Script (Connected to save.php) -->
   <script>
     (function () {
-      const form = document.getElementById('waitlist-form');
-      const emailInput = document.getElementById('email-input');
-      const errorBox = document.getElementById('form-error');
-      const successBox = document.getElementById('form-success');
-      const submittedEmail = document.getElementById('submitted-email');
-      const formNote = document.getElementById('form-note');
+      const form = document.getElementById('notifyForm');
+      const emailInput = document.getElementById('emailInput');
+      const submitBtn = document.getElementById('submitBtn');
+      const statusBox = document.getElementById('formStatus');
 
-      // Basic email format validation
+      function showStatus(type, message) {
+        statusBox.classList.remove(
+          'hidden',
+          'bg-emerald-500/10', 'border', 'border-emerald-500/30', 'text-emerald-300',
+          'bg-rose-500/10', 'border-rose-500/30', 'text-rose-300'
+        );
+
+        if (type === 'success') {
+          statusBox.classList.add('bg-emerald-500/10', 'border', 'border-emerald-500/30', 'text-emerald-300');
+        } else {
+          statusBox.classList.add('bg-rose-500/10', 'border', 'border-rose-500/30', 'text-rose-300');
+        }
+
+        statusBox.textContent = message;
+      }
+
       function isValidEmail(email) {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       }
 
-      form.addEventListener('submit', function (event) {
+      form.addEventListener('submit', async function (event) {
         event.preventDefault();
         const email = emailInput.value.trim();
 
-        // Reset previous error state
-        errorBox.classList.add('hidden');
-        errorBox.textContent = '';
-
         if (!email || !isValidEmail(email)) {
-          errorBox.textContent = 'Please enter a valid email address so we can notify you.';
-          errorBox.classList.remove('hidden');
+          showStatus('error', 'Please enter a valid email address.');
           emailInput.focus();
           return;
         }
 
-        // Show friendly confirmation message
-        submittedEmail.textContent = email;
-        form.classList.add('hidden');
-        formNote.classList.add('hidden');
-        successBox.classList.remove('hidden');
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.textContent = 'Saving...';
+        submitBtn.disabled = true;
+        statusBox.classList.add('hidden');
+
+        try {
+          const res = await fetch('save.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+          });
+
+          let data = {};
+          try {
+            data = await res.json();
+          } catch (_) {
+            data = {};
+          }
+
+          if (res.ok && data.status === 'success') {
+            emailInput.value = '';
+            showStatus('success', data.message || "You're on the list! We'll notify you as soon as CVWriter.cv launches.");
+          } else {
+            showStatus('error', data.message || 'Could not save your email. Please try again.');
+          }
+        } catch (err) {
+          showStatus('error', 'Unable to connect to the server. Please try again later.');
+        } finally {
+          submitBtn.textContent = originalBtnText;
+          submitBtn.disabled = false;
+        }
       });
     })();
   </script>
